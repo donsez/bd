@@ -158,4 +158,14 @@ curl -X DELETE -H "Content-Type: application/json" \
 curl -X GET http://localhost:8080/books | jq .
 ```
 
+## Improvements
 
+* [ ] add [BeanValidation](https://docs.spring.io/spring-framework/reference/core/validation/beanvalidation.html) annotations on `Book` properties (`@Past`, `@Min`, `@NotNull`, `@NotBlank` ...)
+* [ ] add `ResponseEntity` for `BookController.findById`
+* [ ] add `ResponseEntity` for `BookController.created`
+* [ ] add `ResponseEntity` for `BookController.update`
+* [ ] add `ResponseEntity` for `BookController.deleteById`
+* [ ] add [`404`](https://docs.spring.io/spring-framework/docs/3.2.0.M1_to_3.2.0.M2/Spring%20Framework%203.2.0.M1/org/springframework/http/HttpStatus.html#NOT_IMPLEMENTED) response for `GET /books/1` after deletion (use `ResponseEntity`)
+* [ ] add [`501`](https://docs.spring.io/spring-framework/docs/3.2.0.M1_to_3.2.0.M2/Spring%20Framework%203.2.0.M1/org/springframework/http/HttpStatus.html#NOT_IMPLEMENTED) response for unimplemented operation (ie `books/find/upper-greater/100`)
+* [ ] add range request for `GET /books`
+* [ ] add [cache control](https://docs.spring.io/spring-framework/reference/web/webmvc/mvc-caching.html)
