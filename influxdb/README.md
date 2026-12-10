@@ -138,7 +138,7 @@ Inspectez la requête construite avec _Query Inspector_. La requête Influx ress
 SELECT last("water_level") FROM "h2o_feet" WHERE time >= 1565985814588ms and time <= 1568755308047ms GROUP BY time(30m), "location" fill(null)
 ```
 
-Vous pouvez directement importer le _dashboard_ dans Grafana via le sommaire `+ > Import` et en selectionnant le fichier JSON `dashboard.json`.
+> Si vous êtes pressés, vous pouvez directement importer le _dashboard_ dans Grafana via le sommaire `+ > Import` et en selectionnant le fichier JSON [`dashboard.json`](./dashboard.json).
 
 ## Ajout de mesure en live avec Telegraf 
 
@@ -173,16 +173,20 @@ La solution est [ici](https://grafana.com/grafana/dashboards/1443).
 ![Grafana Panel Credit: http://www.vincentblog.cn/](./grafana-telegraf.png)
 
 
-Vous pouvez personnalisez la confuration de Telegraf de la manière suivante
-
-```bash
-docker run --rm telegraf telegraf config > telegraf.conf
-docker run -d -v $PWD/telegraf.conf:/etc/telegraf/telegraf.conf:ro telegraf
-```
-
 ## Arrêt du serveur de base de données
 ```bash
 docker stop influx grafana
 docker rm -f influx grafana
 docker network rm influx
 ```
+
+
+## Telegraf en standalone
+
+Vous pouvez personnaliser la configuration de [Telegraf](https://hub.docker.com/_/telegraf) et le lancer de la manière suivante
+
+```bash
+docker run --rm telegraf telegraf config > telegraf.conf
+docker run -d -v $PWD/telegraf.conf:/etc/telegraf/telegraf.conf:ro telegraf
+```
+
