@@ -1,0 +1,37 @@
+# From https://mxulises.medium.com/simple-prometheus-setup-on-docker-compose-f702d5f98579
+
+version: '3'
+services:
+  prometheus:
+    image: prom/prometheus
+    volumes:
+      - "./prometheus.yml:/etc/prometheus/prometheus.yml"
+      - "./rules.yml:/etc/prometheus/rules.yml"
+    networks:
+      - localprom
+    ports:
+      - 9090:9090
+  node-exporter:
+    image: prom/node-exporter
+    networks:
+      - localprom
+    ports:
+      - 9100:9100
+  pushgateway:
+    # See https://github.com/prometheus/pushgateway
+    image: prom/pushgateway
+    networks:
+      - localprom
+    ports:
+      - 9091:9091
+  alert-manager:
+    image: prom/alertmanager
+    volumes:
+      - "./alertmanager.yml:/alertmanager/alertmanager.yml"
+    networks:
+      - localprom
+    ports:
+      - 9093:9093
+networks:
+  localprom:
+    driver: bridge
