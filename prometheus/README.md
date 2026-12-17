@@ -78,6 +78,13 @@ curl -X DELETE http://localhost:9091/metrics/job/some_job/instance/some_instance
 Check http://localhost:9091/metrics
 
 
+## Promtool
+
+TODO
+
+* https://prometheus.io/docs/prometheus/latest/command-line/promtool/
+* https://hub.docker.com/r/mbenabda/promtool/
+
 ## Grafana dashboard
 
 TODO
