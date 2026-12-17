@@ -6,9 +6,13 @@
 mkdir -p ./neo4j/data
 mkdir -p ./neo4j/conf
 mkdir -p ./neo4j/plugins
+mkdir -p ./neo4j/logs
 
-docker-compose up -d
-docker-compose logs -f neo4j
+docker compose up -d
+docker compose logs -f neo4j
+docker compose exec neo4j tail -f /logs/neo4j.log
+docker compose exec neo4j tail -f /logs/query.log
+
 ```
 
 ## Console
@@ -17,7 +21,9 @@ Ouvrez la console http://localhost:7474/browser/
 
 Connectez vous avec l'URL `bolt://localhost:7687`
 
-L'utilisateur est `neoo4j` et le mot de passe est `bitnami`
+L'utilisateur est `neoo4j` et le mot de passe est `ChangeMe`
+
+> ⚠️🏴‍☠️: en production, le mot de passe DOIT être changé dans le fichier `docker-compose.yml`
 
 La ligne de saisie des commandes est en haut de la console.
 
@@ -27,7 +33,7 @@ Ouvrez l'exemple _Movie graph_. Déroulez les étapes de l'exemple.
 
 ### Création du graphe
 
-Créez le graphe _Movie graph_ en sélectionnant la requête de création: 
+Créez le graphe _Movie graph_ en exécutant les [requête de création](./populate.txt) :
 
 ```
 CREATE (TheMatrix:Movie {title:'The Matrix', released:1999, tagline:'Welcome to the Real World'})
@@ -542,7 +548,7 @@ MATCH (a)-[:ACTED_IN]->(m)<-[:DIRECTED]-(d) RETURN a,m,d LIMIT 10;
 
 La console visualise alors le graphe suivant
 
-![Movie Graph](./neo4j-movie-graph-01.png)
+![Movie Graph](./neo4j-movie-graph-02.jpg)
 
 ### Interrogation du graphe
 
