@@ -168,7 +168,7 @@ select count(*) from mem;
 
 Exercice: Utilisez ces séries temporelles pour surveiller votre machine en ajouter une nouvelle source de données `telegraf`et un nouveau tableau de bord à Grafana.
 
-La solution est [ici](https://grafana.com/grafana/dashboards/1443).
+La solution est [ici](./telegraf-host-metrics_rev4.json) ([source](https://grafana.com/grafana/dashboards/1443)).
 
 ![Grafana Panel Credit: http://www.vincentblog.cn/](./grafana-telegraf.png)
 
